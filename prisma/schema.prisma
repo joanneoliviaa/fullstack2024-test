@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model my_client {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.Char(250)
+  slug          String   @db.Char(100) @unique
+  is_project    String   @db.VarChar(30)
+  self_capture  String   @db.Char(1)
+  client_prefix String   @db.Char(4)
+  client_logo   String   @db.VarChar(255)
+  address       String?  @db.Text
+  phone_number  String?  @db.Char(50)
+  city          String?  @db.Char(50)
+  created_at    DateTime? 
+  updated_at    DateTime?
+  deleted_at    DateTime?
+}
